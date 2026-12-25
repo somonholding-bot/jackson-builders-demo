@@ -287,6 +287,76 @@
       .kit-note h3{color:#fff;margin:0 0 8px;font-size:1.2rem;text-transform:uppercase}
       .kit-note p{margin:0;color:#aeb9c6;line-height:1.6;font-size:.96rem}
       .kit-note b{color:#ffd166}
+
+      /* ---------- AI Agent showcase ---------- */
+      .ai-sec{background:linear-gradient(135deg,#14202e 0%,#1b2f47 60%,#23272d 100%);color:#eef2f7}
+      .ai-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+      @media (max-width:860px){.ai-grid{grid-template-columns:1fr}}
+      .ai-sec .kicker{color:#ffb27a}
+      .ai-sec h2.title{color:#fff}
+      .ai-sec .sub{color:#c2cedd}
+      .ai-points{display:grid;gap:14px;margin:26px 0 28px}
+      .ai-point{display:flex;gap:14px;align-items:flex-start}
+      .ai-point .ic{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:var(--gold)}
+      .ai-point .ic svg{width:22px;height:22px}
+      .ai-point b{display:block;font-size:1.05rem;color:#fff}
+      .ai-point span{color:#b9c6d6;line-height:1.55;font-size:.97rem}
+      .ai-preview{background:#0d1622;border:1px solid #2c415a;border-radius:16px;padding:20px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+      .ai-preview-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #22344c;margin-bottom:16px}
+      .ai-ava{width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;flex:none}
+      .ai-preview-head b{color:#fff;display:block;line-height:1.1}
+      .ai-preview-head span{color:#7fe0a8;font-size:.84rem;font-weight:600}
+      .ai-bubble{border-radius:14px;padding:12px 14px;line-height:1.55;font-size:.96rem;margin-bottom:10px;max-width:92%}
+      .ai-bubble.bot{background:#1c2c42;color:#e6edf5;border-bottom-left-radius:4px}
+      .ai-bubble.user{background:var(--orange);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+      .ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+      .ai-chips span{border:1px solid #35506f;color:#dbe6f2;border-radius:99px;padding:7px 12px;font-size:.85rem;font-weight:600}
+
+      /* ---------- AI Agent chat widget ---------- */
+      .ai-fab{
+        position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;
+        display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;border:0;cursor:pointer;
+        border-radius:99px;padding:13px 20px 13px 15px;font:inherit;font-weight:700;font-size:.98rem;
+        box-shadow:0 14px 34px rgba(224,94,16,.38);animation:pulseRing 2s ease-out infinite;
+      }
+      .ai-fab:hover{background:var(--orange-dark)}
+      .ai-fab svg{width:24px;height:24px;flex:none}
+      .ai-fab .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+      .ai-panel{
+        position:fixed;right:18px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:91;
+        width:min(392px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 120px));
+        background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        box-shadow:0 28px 70px rgba(10,16,24,.30);display:none;flex-direction:column;
+      }
+      .ai-panel.open{display:flex}
+      .ai-panel-head{background:var(--navy);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+      .ai-panel-head .ai-ava{width:44px;height:44px}
+      .ai-panel-head b{display:block;font-family:"Barlow Condensed";font-size:1.25rem;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+      .ai-panel-head span{display:block;color:#9fe8bb;font-size:.83rem;font-weight:600;margin-top:3px}
+      .ai-panel-head p{margin:2px 0 0;color:#c4d0de;font-size:.84rem;line-height:1.4}
+      .ai-close{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.25rem;line-height:1;flex:none}
+      .ai-close:hover{background:rgba(255,255,255,.22)}
+      .ai-msgs{padding:16px;overflow-y:auto;background:#f7f5f1;display:flex;flex-direction:column;gap:10px;flex:1}
+      .ai-msg{max-width:88%;padding:11px 13px;border-radius:14px;line-height:1.55;font-size:.96rem;white-space:pre-wrap}
+      .ai-msg.bot{background:#fff;border:1px solid var(--line);color:#23272d;border-bottom-left-radius:4px;align-self:flex-start}
+      .ai-msg.user{background:var(--orange);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+      .ai-msg.bot b{color:var(--ink)}
+      .ai-typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:4px;padding:11px 14px;color:var(--muted);font-size:.9rem;display:none}
+      .ai-typing.show{display:block}
+      .ai-quick{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px 2px;background:#fff;border-top:1px solid var(--line)}
+      .ai-quick button{background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:8px 13px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:38px}
+      .ai-quick button:hover{border-color:var(--orange);color:var(--orange)}
+      .ai-form{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+      .ai-form input{flex:1;font:inherit;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;min-width:0}
+      .ai-form input:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+      .ai-send{background:var(--ink);color:#fff;border:0;border-radius:11px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+      .ai-send:hover{background:#000}
+      .ai-foot{padding:0 14px 12px;background:#fff;color:var(--muted);font-size:.78rem;line-height:1.45;text-align:center}
+      @media (max-width:560px){
+        .ai-fab{right:12px;padding:12px 16px 12px 13px}
+        .ai-panel{right:12px;left:12px;width:auto;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      }
+      @media (prefers-reduced-motion:reduce){ .ai-fab{animation:none} }
     </style>
   </head>
   <body>
@@ -522,6 +592,44 @@
       </div>
     </section>
 
+    <!-- ======= AI Agent ======= -->
+    <section class="ai-sec" id="ai-agent">
+      <div class="wrap">
+        <div class="ai-grid">
+          <div>
+            <p class="kicker">New · 24/7 AI Agent</p>
+            <h2 class="title">An AI agent that never misses a customer</h2>
+            <p class="sub">Your crew is on the job site — your AI agent is on the website. It answers questions day and night, explains your services, and captures estimate requests while you're working, driving, or asleep.</p>
+            <div class="ai-points">
+              <div class="ai-point">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+                <div><b>Answers instantly, 24/7</b><span>Services, service areas, hours, and how the estimate process works — no customer waits for a callback to get a first answer.</span></div>
+              </div>
+              <div class="ai-point">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                <div><b>Captures the lead for you</b><span>It asks for the visitor's name, phone, and project type, and organizes the request so you can call back with the details already in hand.</span></div>
+              </div>
+              <div class="ai-point">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <div><b>Trained on Jackson Builders</b><span>It only talks about your company — your services and your towns — and hands off to a real person whenever a customer asks.</span></div>
+              </div>
+            </div>
+            <button class="btn pulse" type="button" data-open-ai>Try the AI agent — talk to it now</button>
+          </div>
+          <div class="ai-preview" aria-hidden="true">
+            <div class="ai-preview-head">
+              <span class="ai-ava">JB</span>
+              <div><b>Jackson — AI Assistant</b><span>● Online now · replies instantly</span></div>
+            </div>
+            <div class="ai-bubble bot">Hi! I'm Jackson Builders' AI assistant. Are you thinking about a kitchen, a roof, or a bigger project?</div>
+            <div class="ai-bubble user">We want to remodel our kitchen in Hampton. How does it start?</div>
+            <div class="ai-bubble bot">It starts with a free on-site estimate. I can take your name, phone, and a few details right here — the team will call you back to schedule it, usually within one business day.</div>
+            <div class="ai-chips"><span>Get a free estimate</span><span>Our services</span><span>Areas we serve</span><span>Talk to a person</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= Areas + Contact ======= -->
     <section id="contact">
       <div class="wrap">
@@ -582,6 +690,39 @@
       </div>
     </footer>
 
+    <!-- ======= AI Agent chat widget ======= -->
+    <button class="ai-fab" id="aiFab" type="button" aria-label="Open the AI assistant chat" aria-expanded="false" aria-controls="aiPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>AI Assistant</span><span class="dot" aria-hidden="true"></span>
+    </button>
+
+    <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Jackson Builders AI assistant" aria-hidden="true">
+      <div class="ai-panel-head">
+        <span class="ai-ava" aria-hidden="true">JB</span>
+        <div>
+          <b>Jackson — AI Assistant</b>
+          <span>● Online · Replies instantly</span>
+          <p>Ask about services, areas, or a free estimate.</p>
+        </div>
+        <button class="ai-close" id="aiClose" type="button" aria-label="Close chat">×</button>
+      </div>
+      <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
+      <div class="ai-typing" id="aiTyping">Jackson is typing…</div>
+      <div class="ai-quick" id="aiQuick">
+        <button type="button" data-quick="estimate">Get a free estimate</button>
+        <button type="button" data-quick="services">Our services</button>
+        <button type="button" data-quick="areas">Areas we serve</button>
+        <button type="button" data-quick="hours">Hours &amp; contact</button>
+        <button type="button" data-quick="human">Talk to a person</button>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <label class="sr-only" for="aiInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your message</label>
+        <input type="text" id="aiInput" placeholder="Ask about your project…" autocomplete="off" />
+        <button class="ai-send" type="submit">Send</button>
+      </form>
+      <p class="ai-foot">Demo AI agent — answers from Jackson Builders' sample info on this page. For anything urgent, call (757) 555-0148.</p>
+    </div>
+
     <!-- ======= Message kit for Supremo ======= -->
     <section class="kit" id="mensaje">
       <div class="wrap">
@@ -616,7 +757,7 @@ No obligation at all to look. If you like it, reply here and I'll walk you throu
 
 I built a free demo site for Jackson Builders: <span class="fill">[PEGA AQUÍ EL ENLACE DE ESTA DEMO]</span>
 
-It's got your services (construction, kitchens, baths, roofing, decks, additions), the Hampton Roads areas you serve, and an estimate-request form. Take a look on your phone — that's how your customers will see it.
+It's got your services (construction, kitchens, baths, roofing, decks, additions), the Hampton Roads areas you serve, an estimate-request form — and an AI agent (bottom-right corner) that answers customers 24/7 and captures their name, phone, and project while you're on the job site. Try talking to it. Take a look on your phone — that's how your customers will see it.
 
 If you like it, I'd love to hear what you'd keep and what you'd change — and I can set it up with your real number, your project photos, and your reviews, and get it live this week.
 
@@ -654,6 +795,10 @@ It's still up if you want to take a look. If you like how it looks, just reply h
           <div class="kit-note">
             <h3>El precio — solo para ti</h3>
             <p>Jackson Builders parece una empresa <b>grande</b>: este prospecto se cotiza en <b>$800–$900 SOLO cuando muestre interés</b>. El precio se habla después, nunca en el primer contacto — por eso en la página, los mensajes y el PDF no aparece ni una cifra. El primer contacto busca conversación; cuando responda con interés, ahí se habla de números y se ajusta la web con su teléfono real, su correo, fotos de SUS trabajos y SUS reseñas.</p>
+          </div>
+          <div class="kit-note">
+            <h3>El agente IA — ya incluido</h3>
+            <p>La demo ya trae el <b>agente IA funcionando</b>: botón «AI Assistant» abajo a la derecha y sección propia en la página. Responde al instante sobre servicios, zonas, horarios y proceso, y <b>captura nombre, teléfono y tipo de proyecto</b> para el callback. Dile a Jackson que lo pruebe él mismo en su teléfono — es el gancho que separa esta web de una página común. Es un agente de demostración con la información de muestra de esta página; al activarla se ajusta con sus datos reales.</p>
           </div>
           <div class="kit-note">
             <h3>Qué NO prometer</h3>
@@ -746,6 +891,156 @@ It's still up if you want to take a look. If you like how it looks, just reply h
           io.observe(revealEls[o]);
         }
       }
+
+      // ---------- AI Agent ----------
+      (function () {
+        var fab = document.getElementById('aiFab');
+        var panel = document.getElementById('aiPanel');
+        var closeBtn = document.getElementById('aiClose');
+        var msgs = document.getElementById('aiMsgs');
+        var typing = document.getElementById('aiTyping');
+        var form = document.getElementById('aiForm');
+        var input = document.getElementById('aiInput');
+        var quick = document.getElementById('aiQuick');
+        if (!fab || !panel || !msgs || !form || !input) return;
+        var started = false;
+        var lead = { step: 0, name: '', phone: '', project: '' };
+
+        function scrollDown() { msgs.scrollTop = msgs.scrollHeight; }
+        function addMsg(text, who) {
+          var d = document.createElement('div');
+          d.className = 'ai-msg ' + who;
+          d.textContent = text;
+          msgs.appendChild(d);
+          scrollDown();
+          return d;
+        }
+        function botSay(text, delay) {
+          typing.classList.add('show');
+          scrollDown();
+          setTimeout(function () {
+            typing.classList.remove('show');
+            addMsg(text, 'bot');
+          }, delay || 650);
+        }
+        function openPanel() {
+          panel.classList.add('open');
+          panel.setAttribute('aria-hidden', 'false');
+          fab.setAttribute('aria-expanded', 'true');
+          if (!started) {
+            started = true;
+            botSay("Hi! I'm Jackson, Jackson Builders' AI assistant — here 24/7. I can explain our services, tell you the areas we serve, or start a free estimate for you. What are you looking to build or remodel?", 350);
+          }
+          setTimeout(function () { input.focus(); }, 80);
+        }
+        function closePanel() {
+          panel.classList.remove('open');
+          panel.setAttribute('aria-hidden', 'true');
+          fab.setAttribute('aria-expanded', 'false');
+          fab.focus();
+        }
+        fab.addEventListener('click', function () {
+          if (panel.classList.contains('open')) closePanel(); else openPanel();
+        });
+        closeBtn.addEventListener('click', closePanel);
+        var openers = document.querySelectorAll('[data-open-ai]');
+        for (var k = 0; k < openers.length; k++) openers[k].addEventListener('click', openPanel);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+
+        function startLead() {
+          lead = { step: 1, name: '', phone: '', project: '' };
+          botSay("Perfect — I'll take the details here and the team will call you back to schedule your free on-site estimate, usually within one business day.\n\nFirst: what's your name?");
+        }
+        function answer(raw) {
+          var t = (raw || '').toLowerCase();
+
+          // Lead-capture flow takes priority
+          if (lead.step === 1) {
+            lead.name = raw.trim();
+            lead.step = 2;
+            botSay('Nice to meet you, ' + lead.name.split(' ')[0] + ". What's the best phone number to reach you?");
+            return;
+          }
+          if (lead.step === 2) {
+            lead.phone = raw.trim();
+            lead.step = 3;
+            botSay('Got it. Last one: what type of project is it — kitchen, bathroom, roofing, deck, addition, new construction, or something else? A sentence or two is enough.');
+            return;
+          }
+          if (lead.step === 3) {
+            lead.project = raw.trim();
+            lead.step = 0;
+            botSay('All set, ' + lead.name.split(' ')[0] + ' — thank you!\n\nHere\'s what I captured:\n• Name: ' + lead.name + '\n• Phone: ' + lead.phone + '\n• Project: ' + lead.project + '\n\nJackson Builders will call you back to schedule your free estimate. Anything else I can help with?\n\n(Demo note: on the live site this request goes straight to Jackson Builders.)');
+            return;
+          }
+
+          if (/\b(estimate|quote|appointment|schedule|book|callback|call back)\b/.test(t) || t.indexOf('free estimate') !== -1) { startLead(); return; }
+          if (/\b(price|pricing|cost|how much|charge)\b/.test(t)) {
+            botSay("Good question — honest answer: the price depends on the size, materials, and condition of your project, so we don't guess numbers online. What we do is a free on-site estimate and a written, itemized proposal before any work starts — no pressure and no obligation. Want me to start your free estimate?");
+            return;
+          }
+          if (t.indexOf('kitchen') !== -1) { botSay('We do full kitchen remodeling — cabinets, countertops, islands, and complete layout changes. Every kitchen starts with a free on-site estimate and a written proposal. Want me to take your details for one?'); return; }
+          if (t.indexOf('bath') !== -1 || t.indexOf('shower') !== -1) { botSay('For bathrooms we handle walk-in showers, tile, vanities, and complete rebuilds — waterproofed right and finished clean. It starts with a free on-site estimate. Want me to start yours?'); return; }
+          if (t.indexOf('roof') !== -1) { botSay('We do full roof replacements and repairs with quality shingles and proper ventilation. The first step is a free on-site estimate with everything in writing. Want me to take your details?'); return; }
+          if (t.indexOf('deck') !== -1 || t.indexOf('porch') !== -1 || t.indexOf('outdoor') !== -1) { botSay('We build decks, porches, and outdoor living spaces — solid footings, clean lines, and materials made to last through Virginia summers. Want a free estimate? I can take your name and phone right here.'); return; }
+          if (t.indexOf('addition') !== -1 || t.indexOf('add a room') !== -1 || t.indexOf('extension') !== -1) { botSay('Additions are one of our specialties — extra bedrooms, in-law suites, garage conversions, and whole-home renovations that blend in like they were always there. We handle permits and inspections too. Want me to start a free estimate?'); return; }
+          if (t.indexOf('service') !== -1 || t.indexOf('what do you do') !== -1 || t.indexOf('offer') !== -1) {
+            botSay('Jackson Builders handles:\n• New construction\n• Kitchen remodeling\n• Bathroom renovation\n• Roofing\n• Decks & outdoor living\n• Additions & renovations\n\nEvery project starts with a free, written estimate. Which one are you thinking about?');
+            return;
+          }
+          if (t.indexOf('area') !== -1 || t.indexOf('where') !== -1 || t.indexOf('serve') !== -1 || t.indexOf('location') !== -1 || t.indexOf('hampton') !== -1 || t.indexOf('newport') !== -1) {
+            botSay("We're based in Newport News and serve all of Hampton Roads: Newport News, Hampton, Yorktown, Williamsburg, Poquoson, Gloucester, Smithfield, and Suffolk. If your town isn't listed, ask me — or tap “Talk to a person” and the team will confirm.");
+            return;
+          }
+          if (t.indexOf('hour') !== -1 || t.indexOf('open') !== -1 || t.indexOf('when') !== -1) {
+            botSay("The office and crew hours on this demo are Monday–Saturday, 7:00 AM – 6:00 PM. I'm the AI agent, though — I answer here 24/7, and estimate requests come in any time.");
+            return;
+          }
+          if (t.indexOf('phone') !== -1 || t.indexOf('call') !== -1 || t.indexOf('contact') !== -1 || t.indexOf('email') !== -1 || t.indexOf('human') !== -1 || t.indexOf('person') !== -1 || t.indexOf('real person') !== -1) {
+            botSay('Of course — you can reach a real person at (757) 555-0148, Monday–Saturday, 7am–6pm. Or leave your name and phone here with “Get a free estimate” and the team will call you back. (Sample number on this demo — it becomes Jackson Builders\' real number at launch.)');
+            return;
+          }
+          if (t.indexOf('licens') !== -1 || t.indexOf('insur') !== -1 || t.indexOf('permit') !== -1) {
+            botSay('Jackson Builders is presented on this demo as licensed and insured in Virginia, with permits pulled and inspections passed on every job that requires them. On the live site, the exact license details are confirmed by the company.');
+            return;
+          }
+          if (t.indexOf('process') !== -1 || t.indexOf('how does it work') !== -1 || t.indexOf('how it works') !== -1 || t.indexOf('start') !== -1) {
+            botSay('Here\'s how it works:\n1) Free estimate — we visit, listen, and measure.\n2) Written proposal — clear scope, price, and timeline, no obligation.\n3) We build — permits, materials, and crew handled by us, with updates along the way.\n4) Walkthrough — we walk the finished job together and don\'t call it done until you\'re happy.\n\nWant me to start step 1?');
+            return;
+          }
+          if (t.indexOf('hola') !== -1 || t.indexOf('español') !== -1 || t.indexOf('espanol') !== -1 || t.indexOf('presupuesto') !== -1) {
+            botSay('¡Claro! Soy el asistente IA de Jackson Builders. Hacemos construcción nueva, cocinas, baños, techos, decks y ampliaciones en Newport News y todo Hampton Roads. El primer paso es un estimado gratis en persona. Si quieres, dime tu nombre y empiezo tu solicitud aquí mismo.');
+            return;
+          }
+          if (/\b(hi|hello|hey)\b/.test(t)) { botSay("Hi there! Great to meet you. Are you thinking about a kitchen, bathroom, roof, deck, addition — or a whole new build? I can explain any service or start a free estimate."); return; }
+          if (t.indexOf('thank') !== -1 || t.indexOf('gracias') !== -1) { botSay("You're welcome! If you'd like, I can start a free estimate — just tap the button below — or answer anything else about Jackson Builders."); return; }
+          if (t.indexOf('bye') !== -1) { botSay('Thanks for stopping by! The estimate form and my chat are here whenever you\'re ready. Have a great day.'); return; }
+
+          botSay("I can help with that — I'm best on Jackson Builders topics: our services, the areas we serve, hours, how the process works, or starting a free estimate. Tell me a bit more about your project, or tap one of the buttons below.");
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = input.value.trim();
+          if (!v) return;
+          addMsg(v, 'user');
+          input.value = '';
+          answer(v);
+        });
+
+        if (quick) {
+          quick.addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('[data-quick]') : null;
+            if (!b) return;
+            var key = b.getAttribute('data-quick');
+            if (key === 'estimate') { addMsg('Get a free estimate', 'user'); startLead(); }
+            else if (key === 'services') { addMsg('What services do you offer?', 'user'); answer('services'); }
+            else if (key === 'areas') { addMsg('What areas do you serve?', 'user'); answer('areas'); }
+            else if (key === 'hours') { addMsg('Hours & contact', 'user'); answer('hours phone'); }
+            else if (key === 'human') { addMsg('Talk to a person', 'user'); answer('human phone'); }
+          });
+        }
+      })();
     </script>
   </body>
 </html>
